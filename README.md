@@ -4,7 +4,8 @@ Play a hand, draw from the pile or sound the turn clock. This pack contains
 16 actions with five versions each. The volume is matched across takes of
 each action, with quieter cues for frequent interactions.
 
-[Listen in the offline player](https://github.com/sabre-coder/card-table-sounds/releases/download/v1.0.0/Card-Table.html)
+[Play a hand in your browser](https://sabre-coder.github.io/card-table-sounds/)
+· [Offline player](https://github.com/sabre-coder/card-table-sounds/releases/download/v1.0.0/Card-Table.html)
 · [Download all 80 WAVs](https://github.com/sabre-coder/card-table-sounds/releases/download/v1.0.0/card-table-wav.zip)
 · [Checksums](https://github.com/sabre-coder/card-table-sounds/releases/download/v1.0.0/SHA256SUMS)
 

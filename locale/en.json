@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Card Table · Game sounds",
+    "description": "Add shuffles, deals, taps and scoring sounds to a card game. Choose card-table-sounds from Skills or ask for card game audio. The offline selector needs Python 3.9+ and writes a new project folder on request. Includes 80 WAVs with attribution. No background audio or wallet access.",
+    "detail": "dsh/DETAILS.md"
+  }
+}

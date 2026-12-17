@@ -73,6 +73,27 @@ This produces nine WAVs, an index with durations and checksums, and
 times in seconds and 100 ms of silence between takes. The helper will not
 replace an existing folder. Run `python3 -I -B test/skill.py` for its tests.
 
+## DeepSeek Harness and Phaser
+
+The optional DeepSeek Harness (DSH) plugin adds the sound selector to the
+skill list. The plugin contains the 80 WAVs. It registers one skill and reads
+the local skill guide on use. It has no installation script, dependencies,
+background audio, network calls or wallet access.
+
+1. Download the [v1.1.0 source ZIP](https://github.com/sabre-coder/card-table-sounds/archive/refs/tags/v1.1.0.zip) and extract it. Inspect [the manifest](package.json), [the patch](cordis.patch.yml) and [the provider](dsh/index.mjs).
+2. In a compatible DSH profile, open **Plugins** → **Add plugin**. Select the local folder containing `package.json`. Enable Card Table if needed.
+3. Select **card-table-sounds** in Skills. Ask for three takes each of draw, play and reject, one WAV sprite and credits in a new project folder.
+
+[Usage in English and Chinese](dsh/DETAILS.md) · [Phaser adapter](dsh/phaser.mjs)
+· [Upstream skill API](https://github.com/deepseek-ai/deepseek-harness/blob/d87fa15ef2c744cab21b4684eb7bd3d882c36a39/docs/subsystems/skills.md).
+The adapter rotates variations per action and handles overlapping cues with
+a small pool of voices. It also works separately from DSH. The tests use
+the real 80 WAVs and simulated DSH and Phaser APIs. Native installation
+and playback inside a Phaser game still need verification.
+
+The plugin is free. Keep the sound credit in the finished game, or see the
+[credit waiver](AUDIO-LICENCE.md) if your title cannot display one.
+
 ## Licence payment requests
 
 With credit, all 80 sounds are free even in a commercial game. Only pay if one title needs a licence to omit the audio credit. Record the title with the payment.

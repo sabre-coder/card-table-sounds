@@ -1,0 +1,40 @@
+{
+  "name": "sabre-card-table-sounds",
+  "version": "1.1.0",
+  "description": "An offline DeepSeek Harness skill for 80 card game sound effects, audio sprites, rotating takes and game credits.",
+  "license": "(MIT AND CC-BY-4.0)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sabre-coder/card-table-sounds.git"
+  },
+  "homepage": "https://sabre-coder.github.io/card-table-sounds/",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "game-audio",
+    "phaser",
+    "audio-sprite",
+    "agent-skills"
+  ],
+  "exports": {
+    ".": "./dsh/index.mjs",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./dsh/icon.svg",
+    "./phaser": "./dsh/phaser.mjs"
+  },
+  "files": [
+    "dsh",
+    "locale",
+    "cordis.patch.yml",
+    "skills/card-table-sounds",
+    "LICENSE",
+    "AUDIO-LICENCE.md",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

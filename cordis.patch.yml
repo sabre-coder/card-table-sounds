@@ -1,0 +1,4 @@
+- insert:
+    - id: sabre-card-table-sounds
+      name: sabre-card-table-sounds
+      config: {}

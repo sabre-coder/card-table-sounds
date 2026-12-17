@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "牌桌音效 · Card Table",
+    "description": "为纸牌游戏添加洗牌、发牌、点击和计分音效。在技能列表中选择 card-table-sounds，或直接说明需要哪些纸牌游戏音效。随附 80 个 WAV 文件，署名即可免费使用。离线导出需要 Python 3.9 或更高版本，只会按需新建文件夹。插件不会自动播放声音，也不会连接钱包。",
+    "detail": "dsh/DETAILS.md"
+  }
+}

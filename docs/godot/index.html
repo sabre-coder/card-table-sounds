@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Make a Godot 4 AudioStreamRandomizer from a list of WAV, Ogg Vorbis or MP3 files. Download a .tres file or start with 16 ready-made card game sounds.">
+  <meta name="theme-color" content="#112e29">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Godot AudioStreamRandomizer maker · Sabre audio</title>
+  <link rel="canonical" href="https://sabre-coder.github.io/card-table-sounds/godot/">
+  <meta property="og:title" content="Sound variations for Godot · Sabre audio">
+  <meta property="og:description" content="Choose clip names, set the playback order and save one .tres file. No uploads.">
+  <meta property="og:url" content="https://sabre-coder.github.io/card-table-sounds/godot/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23112e29'/%3E%3Cpath fill='%23d6ef86' d='M16 4 26 16 16 28 6 16Z'/%3E%3C/svg%3E">
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 34 24" width="34" height="24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-13v16m5-13v10m5-7v4" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>Sabre audio</a>
+  <nav aria-label="Audio links"><a href="../">Sound board</a><a href="#pack">Free pack ↓</a></nav>
+</header>
+<main>
+  <div class="intro">
+    <div class="tag">Audio tools &nbsp; / &nbsp; Godot 4</div>
+    <h1>Sound variations for Godot</h1>
+    <p>Turn a set of takes into one <code>AudioStreamRandomizer</code>. Pick your files, choose how they play and save a <code>.tres</code> beside the clips.</p>
+  </div>
+  <noscript>Turn on JavaScript to build a resource, or <a href="#pack">use the ready-made pack</a>.</noscript>
+  <div class="panels">
+    <section id="input" aria-labelledby="files-heading">
+      <div class="row">
+        <h2 id="files-heading">Your clips</h2>
+        <span class="tools"><button type="button" id="example" disabled>Example</button><button type="button" id="clear" disabled>Clear</button></span>
+      </div>
+      <input type="file" hidden accept=".wav,.ogg,.mp3" multiple id="picker" aria-label="Local audio files">
+      <button type="button" class="pick" id="pick" aria-describedby="private" disabled>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 19V5h7l2 3h9v11zM7 14h10m-5-3v6"/></svg>
+        Choose files or drop them here
+      </button>
+      <p id="private" class="note">Only filenames are used. Your audio stays on this device.</p>
+      <label for="names">Filenames <span>One per line</span></label>
+      <textarea id="names" dir="ltr" rows="5" autocapitalize="off" autocomplete="off" spellcheck="false" aria-describedby="types status" placeholder="footsteps-01.wav&#10;footsteps-02.wav" disabled></textarea>
+      <p class="note" id="types">2–128 WAV, Ogg Vorbis or MP3 files in one folder. Use the exact names, including capital letters.</p>
+      <div class="fields">
+        <div>
+          <label for="name">Resource name</label>
+          <input id="name" type="text" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="status" disabled>
+        </div>
+        <div>
+          <label for="mode">Playback</label>
+          <select id="mode" disabled></select>
+        </div>
+      </div>
+    </section>
+    <section class="result" aria-labelledby="preview-heading">
+      <div class="row">
+        <h2 id="preview-heading">File preview</h2>
+        <span id="count" class="tag"></span>
+      </div>
+      <pre id="code" tabindex="0" aria-label="Generated resource text" role="region" dir="ltr"></pre>
+      <p id="status" role="status" aria-atomic="true">Loading the example…</p>
+      <button id="save" type="button" disabled>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+        <span>Save .tres</span>
+      </button>
+    </section>
+  </div>
+  <section id="use" aria-labelledby="how">
+    <h2 id="how">In the editor</h2>
+    <ol>
+      <li>Put your <code>.tres</code> and clips in the same folder inside your project. Let Godot import the audio.</li>
+      <li>Drag the <code>.tres</code> onto the <strong>Stream</strong> field of an <code>AudioStreamPlayer</code> node.</li>
+      <li>Play the node several times. In order mode, clips follow the list. Random modes give each take equal weight.</li>
+    </ol>
+    <p class="note">The tool checks names only. Try the file in your project. The format was checked against Godot 4.8 source. In-engine playback is unverified.</p>
+  </section>
+  <section id="pack" aria-labelledby="pack-heading">
+    <div>
+      <div class="tag">Example pack &nbsp; / &nbsp; 01</div>
+      <h2 id="pack-heading">Card Table</h2>
+      <p>16 game actions with five takes each, including the Draw example above. All 80 WAVs are free with credit under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Include the credit and note any edits. Keep the MIT notice with the included resources.</p>
+      <div class="links"><a href="../">Listen to the sounds</a> · <a href="https://github.com/sabre-coder/card-table-sounds/blob/main/AUDIO-LICENCE.md">Audio licence options</a></div>
+    </div>
+    <a id="download" href="https://github.com/sabre-coder/card-table-sounds/releases/download/godot-v1.0.0/Card-Table-Godot.zip">Godot pack ↓ <span>ZIP · 3.8 MB</span></a>
+  </section>
+</main>
+<footer><span>Sabre audio · Card Table</span><a href="https://github.com/sabre-coder/card-table-sounds/tree/main/docs/godot">Source on GitHub ↗</a></footer>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

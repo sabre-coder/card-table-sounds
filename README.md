@@ -9,6 +9,10 @@ each action, with quieter cues for frequent interactions.
 · [Download all 80 WAVs](https://github.com/sabre-coder/card-table-sounds/releases/download/v1.0.0/card-table-wav.zip)
 · [Checksums](https://github.com/sabre-coder/card-table-sounds/releases/download/v1.0.0/SHA256SUMS)
 
+[Get the Godot pack](https://github.com/sabre-coder/card-table-sounds/releases/download/godot-v1.0.0/Card-Table-Godot.zip)
+· [Make a Godot AudioStreamRandomizer from your own filenames](https://sabre-coder.github.io/card-table-sounds/godot/)
+· [Godot setup](#godot-4)
+
 **Free with credit**, including commercial projects, under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 If your title cannot display an audio credit, a
@@ -33,9 +37,29 @@ tonal centre. The effects use original procedural synthesis with AI assistance.
 You hear simulated paper and wood. No voice, music loop or third-party recording
 is included.
 
+## Godot 4
+
+[The separate Godot ZIP](https://github.com/sabre-coder/card-table-sounds/releases/tag/godot-v1.0.0)
+has 16 action folders. Each contains a single `AudioStreamRandomizer` and
+five WAVs with equal weights. The default avoids immediate repeats. For
+example, to add a draw sound to a deckbuilder, copy the `draw` folder into
+your project, wait for the WAVs to import and drag `draw.tres` to the
+**Stream** field of an `AudioStreamPlayer`. Play the node on each draw.
+
+The [free browser tool](https://sabre-coder.github.io/card-table-sounds/godot/)
+also works with your own 2–128 WAV, Ogg Vorbis or MP3 files. It reads the
+names only. The text preview and the download are generated locally.
+Place the resulting `.tres` beside the audio, keeping the original filenames.
+Check the result in your editor. These files were checked against the
+Godot 4.8 source and have not been tested inside the engine.
+
+Keep the MIT notice with the packaged resources. Include `CREDIT.txt`
+for the sound effects and mention edits, unless you hold the optional
+audio licence. Your own audio stays under its own terms.
+
 ## Use in your project
 
-Extract the ZIP. Use files from `audio/` directly in your engine.
+Extract the original WAV ZIP. Use files from `audio/` directly in your engine.
 Rotate through `draw-01.wav` to `draw-05.wav` on repeated draws.
 Start with gain below full scale and balance it against your music.
 
@@ -135,5 +159,7 @@ Node 22. These commands need no external packages.
 
 ```sh
 python3 -I -B build.py
+python3 -I -B godot/build.py
+python3 -I -B godot/test_pack.py
 node --test test/*.test.mjs
 ```

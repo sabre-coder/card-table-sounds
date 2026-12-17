@@ -9,6 +9,9 @@ each action, with quieter cues for frequent interactions.
 · [Download all 80 WAVs](https://github.com/sabre-coder/card-table-sounds/releases/download/v1.0.0/card-table-wav.zip)
 · [Checksums](https://github.com/sabre-coder/card-table-sounds/releases/download/v1.0.0/SHA256SUMS)
 
+[Play Dollar Press](https://sabre-coder.github.io/dollar-press/) and turn on sound.
+[See which events fire each cue](#sound-in-a-game).
+
 [Get the Godot pack](https://github.com/sabre-coder/card-table-sounds/releases/download/godot-v1.0.0/Card-Table-Godot.zip)
 · [Make a Godot AudioStreamRandomizer from your own filenames](https://sabre-coder.github.io/card-table-sounds/godot/)
 · [Godot setup](#godot-4)
@@ -36,6 +39,26 @@ All sounds are mono 48 kHz 16-bit PCM WAV. The short pitched cues use a common
 tonal centre. The effects use original procedural synthesis with AI assistance.
 You hear simulated paper and wood. No voice, music loop or third-party recording
 is included.
+
+## Sound in a game
+
+[Dollar Press](https://sabre-coder.github.io/dollar-press/) is a free print shop puzzle.
+Enable the speaker, select an order, then tap again to remove it. The sounds change
+as you repeat each action. The [web audio code](https://github.com/sabre-coder/dollar-press/blob/v1.0.0/src/audio.mjs)
+uses the included player, a gain of 0.52 and five variations per cue.
+The [game events](https://github.com/sabre-coder/dollar-press/blob/v1.0.0/src/app.mjs) call the player only when sound is enabled.
+
+| Event | Cue |
+| --- | --- |
+| Enable the speaker or start a round | `shuffle` or `deal` |
+| Choose or remove an order | `select` or `pass` |
+| Try to exceed the three slots | `nudge` |
+| Fall short or meet the round target | `reject` or `win` |
+| See all five scores | `score` |
+
+All eight groups together use 40 original WAVs. To hear a shortfall, choose orders
+1, 2 and 4 in the opening puzzle. Swap order 2 for order 5 to hear the win.
+No sound plays until enabled. The offline puzzle is silent.
 
 ## Godot 4
 

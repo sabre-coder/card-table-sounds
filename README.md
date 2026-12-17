@@ -14,6 +14,7 @@ each action, with quieter cues for frequent interactions.
 If your title cannot display an audio credit, a
 [one-off no-credit licence](AUDIO-LICENCE.md) for all 80 sounds is
 5,200 sats or 0.0017 ETH plus any network fee per title.
+[Scan a payment request](#licence-payment-requests).
 The optional JavaScript player code is MIT-licensed.
 
 ![The Card Table sound board showing the sixteen controls and take waveforms](https://raw.githubusercontent.com/sabre-coder/card-table-sounds/v1.0.0/preview.png)
@@ -71,6 +72,38 @@ This produces nine WAVs, an index with durations and checksums, and
 `CREDITS.txt`. Add `--sprite` to combine them into one WAV with start and end
 times in seconds and 100 ms of silence between takes. The helper will not
 replace an existing folder. Run `python3 -I -B test/skill.py` for its tests.
+
+## Licence payment requests
+
+With credit, all 80 sounds are free even in a commercial game. Only pay if one title needs a licence to omit the audio credit. Record the title with the payment.
+
+Choose **one** network. Compare the recipient, network and amount in your
+wallet with the [v1 audio terms](https://github.com/sabre-coder/card-table-sounds/blob/v1.0.0/AUDIO-LICENCE.md). Stop if anything differs.
+Cover network fees separately. Payments are irreversible. Keep your
+confirmed transaction ID private as proof of payment.
+
+<details>
+<summary>Bitcoin mainnet · 5,200 sats (0.00005200 BTC)</summary>
+
+![Bitcoin payment for one title without an audio credit](payment/bitcoin.png)
+
+`bc1qgrl4xqvdu03hwacv02jtky4cp6yls0fq05mywx`
+
+[On-chain Bitcoin request](https://bips.dev/321/). No Lightning invoice.
+
+</details>
+
+<details>
+<summary>Ethereum mainnet · 0.0017 native ETH</summary>
+
+![Ethereum payment for one title without an audio credit](payment/ethereum.png)
+
+`0xb67072a78A7a59B9cD2d50605595d1Da4332b65F`
+
+[Native transfer request](https://eips.ethereum.org/EIPS/eip-681). Chain 1.
+The amount is 1,700,000,000,000,000 wei. No token approval is needed.
+
+</details>
 
 ## Source and checks
 

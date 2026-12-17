@@ -57,6 +57,21 @@ The player cycles through takes, caches decoded audio on demand and exposes
 its sample count, waveform preview, relative path and SHA-256. Copy the credit
 in [AUDIO-LICENCE.md](AUDIO-LICENCE.md) and indicate any changes.
 
+## For game-building agents
+
+The [Card Table Sounds skill](skills/card-table-sounds/SKILL.md) picks just the cues
+you need and writes an attribution file. The bundle works offline with Python 3.9+
+and no dependencies. Run this example from the repository root with a fresh path.
+
+```sh
+python3 -I -B skills/card-table-sounds/scripts/pick.py ./hand-audio draw play reject --takes 3
+```
+
+This produces nine WAVs, an index with durations and checksums, and
+`CREDITS.txt`. Add `--sprite` to combine them into one WAV with start and end
+times in seconds and 100 ms of silence between takes. The helper will not
+replace an existing folder. Run `python3 -I -B test/skill.py` for its tests.
+
 ## Source and checks
 
 Open the downloaded `Card-Table.html` directly for offline playback.

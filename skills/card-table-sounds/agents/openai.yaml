@@ -1,0 +1,4 @@
+interface:
+  display_name: "Card Table Sounds"
+  short_description: "Choose and bundle matching card game sound effects"
+  default_prompt: "Use $card-table-sounds to add draw, play and score cues to my game and include the audio credit."
